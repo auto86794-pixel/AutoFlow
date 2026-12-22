@@ -1,4 +1,36 @@
-# AutoFlow 1.0 – Intelligent Dealer System
+# AutoFlow 1.1 – frissítés a működő 1.0-ról
+
+## Telepítés meglévő AutoFlow projektbe
+
+1. Csomagold ki az 1.1 ZIP-et. A meglévő helyi GitHub-projekt gyökerébe másold a tartalmát, és írd felül az azonos nevű fájlokat. A meglévő .git könyvtárat ne töröld, és ne hozz létre új repository-t.
+2. A meglévő Vercel Environment Variables változókat hagyd változatlanul (DATABASE_URL, ADMIN_PASSWORD, SESSION_SECRET).
+3. **Nem kell új SQL-t futtatni vagy Neon projektet létrehozni.** Az új mezők opcionális JSONB-adatok, a régi rekordokat a program automatikusan alapértelmezett mezőkkel olvassa. A fotókat a meglévő járműrekordban, külön JSON-tömbben tárolja; a készletlista nem tölti le a fotóbájtokat. A normál szerkesztés megőrzi a fotókat.
+4. A meglévő Git könyvtárban:
+
+```bash
+git add .
+git commit -m "AutoFlow 1.1 - jarmuadatlap, foto, koltsegnaplo, hirdetes, elemzo, Excel"
+git push
+```
+
+5. Várd meg a Vercel zöld Ready állapotát. Ellenőrizd a korábbi autót és annak bekerülési költségét. Az 1.0 után újra nem szükséges bejelentkezni, ha a munkamenet még érvényes.
+
+## Újdonságok
+
+- **Autófotók:** Autókészlet → Fotók (kamera ikon). Először mentsd az autót. Autónként legfeljebb 5 JPG, PNG vagy WebP kép, max. 20 MB eredeti feltöltés, kliensoldalon max. 1000 px és kb. 200 KB JPEG-re tömörítés. Az első a borítókép. Csak bejelentkezett felhasználó fér hozzá a felhőfotókhoz. A demófotók helyi böngészőtárban vannak.
+- **Részletes adatlap:** motor, kW, karosszéria, szín, műszaki vizsga lejárata, szervizelőélet, felszereltség; külön nyilvános hirdetési megjegyzés.
+- **Költségnapló:** járműadatlapon tétel dátummal, kategóriával és összeggel. A napló összege hozzáadódik az 1.0 alapráfordításaihoz. **Ne könyveld kétszer ugyanazt a kiadást!** A költségnapló tételei a jármű mentésekor tárolódnak.
+- **Hirdetéskészítő:** három szerkeszthető, másolható sablon. Csak rögzített nyilvános adatokat használ; a belső megjegyzés, VIN, rendszám, beszerzési ár és ügyfélinformáció nem kerül bele. Nem tölt automatikusan külső portálra.
+- **Beszerzési elemző:** célár, közvetlen árrés, kézzel megadott összehasonlítók mediánja, állapotlap és dokumentáció alapján ellenőrzési javaslatok. Szabályalapú, nem élő piaci adatforrás és nem AI diagnózis.
+- **Kimutatások:** tényleges XLSX-fájl, három munkalap (Készlet, Pénzügyi összesítés, Költségnapló). Számértékként exportálja a pénzügyi adatokat. Nem tartalmaz fotókat vagy ügyfél-elérhetőséget.
+- A meglévő JSON-export a rekordokat és a költségnaplót tartalmazza, a képfájlok bájtjait nem. Teljes adatmentéshez a Neon adatbázis mentése szükséges. Ha már rögzítettél 1.1 adatokat, ne telepítsd vissza az 1.0 kódot, mert szerkesztéskor az új mezők elveszhetnek.
+
+## Ellenőrzés
+
+Automatizált modelltesztek, TypeScript-ellenőrzés és production build. Az éles Neon táblákra az új olvasási kifejezés kompatibilitását csak olvasó lekérdezéssel ellenőriztük; felhőbeli képfeltöltést a telepített 1.1-en kell ellenőrizni.
+
+---
+# Első telepítés (1.0 alapok, 1.1-re is érvényes)
 
 Magyar nyelvű, egy kereskedésre szabott MVP. Arculat: sötétzöld, bézs, arany. Next.js App Router, React, TypeScript, Tailwind CSS 4, Neon PostgreSQL.
 
