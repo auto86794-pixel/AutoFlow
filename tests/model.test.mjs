@@ -1,0 +1,6 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import {newVehicle,newClient,newInspection,vehicleSchema,clientSchema,inspectionSchema,cost,margin,checks,today} from "../lib/model.ts";
+test("Közvetlen árrés és teljes bekerülés",()=>{const v={...newVehicle(),buy:1650000,transport:25000,service:60000,admin:40000,ads:15000,other:0,ask:2190000};assert.equal(cost(v),1790000);assert.equal(margin(v),400000);assert.equal(margin({...v,status:"Eladva",soldPrice:2100000}),310000)});
+test("Eladott jármű ellenőrzése",()=>{const v={...newVehicle(),brand:"BMW",model:"320i",status:"Eladva"};assert.equal(vehicleSchema.safeParse(v).success,false);assert.equal(vehicleSchema.safeParse({...v,soldPrice:2200000,soldDate:today()}).success,true);assert.equal(vehicleSchema.safeParse({...v,buy:-100,soldPrice:2200000,soldDate:today()}).success,false)});
+test("CRM és állapotlap mezőellenőrzés",()=>{const c={...newClient(),name:"Teszt ügyfél"};assert.equal(clientSchema.safeParse(c).success,true);assert.equal(clientSchema.safeParse({...c,email:"hibás"}).success,false);const i=newInspection(newVehicle().id);assert.equal(i.items.length,checks.length);assert.equal(inspectionSchema.safeParse(i).success,true);assert.equal(inspectionSchema.safeParse({...i,items:[]}).success,false)});
