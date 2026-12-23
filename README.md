@@ -1,3 +1,24 @@
+# AutoFlow 1.3 – Értékesítési központ
+
+## Frissítés 1.2-ről
+1. A Neon SQL Editorban, a meglévő AutoFlow adatbázison futtasd a `sql/002_sales.sql` teljes tartalmát. Ez csak egy új táblát és indexeket hoz létre, nem törli a korábbi adatokat. Friss telepítéskor előtte a 001-es sémát is telepítsd.
+2. Csomagold ki a ZIP-et és másold a tartalmát a meglévő Git-projektbe, a .git és .env fájlokat hagyd érintetlenül. A Vercel Environment Variables változatlanok.
+3. PowerShellben, a projektgyökérben:
+
+```bash
+git add .
+git commit -m "AutoFlow 1.3 - ertekesitesi kozpont"
+git push
+```
+
+4. Vercel Ready után: Értékesítési központ → Új ajánlat. Legalább egy ügyfél és jármű szükséges. A mentett ajánlat sorában a nyomtató ikon nyitja meg a nyomtatható dokumentumot; a böngésző nyomtatási párbeszédében válaszd a Mentés PDF-ként lehetőséget.
+5. Ajánlatok: mentett ügyfél- és járműnevek, ajánlati ár, határidő, kereskedés és feltételek. A belső megjegyzés nem nyomtatódik.
+6. Próbaút: nap, időpont, ügyfél, jármű és állapot. Foglaló: megállapodás szerinti ár, összeg, határidő, státusz és számított különbözet. Ez belső nyilvántartás, nem pénzmozgás vagy jogi dokumentum. Nem írja át automatikusan a készlet illetve CRM státuszát.
+7. Naptár: nyitott ajánlatok és foglalók határideje, próbaút, ügyfél-utánkövetés, lejárt teendők. Hónaponként lapozható.
+8. Az Értékesítési mentés gomb külön JSON-fájlba exportálja az értékesítési rekordokat. Az eredeti JSON-mentés nem tartalmazza ezeket; a teljes mentéshez Neon adatbázismentés szükséges. Kapcsolt jármű vagy ügyfél törlését az új táblával rendelkező adatbázis blokkolja, amíg kapcsolt értékesítési rekord van.
+9. A dokumentumfeltöltés, automatikus e-mail, valódi fizetés és elektronikus aláírás nem része ennek a verziónak.
+
+---
 # AutoFlow 1.2 – Vezetői elemzések
 
 ## Frissítés 1.1-ről
