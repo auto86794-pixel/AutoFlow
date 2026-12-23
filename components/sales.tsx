@@ -1,4 +1,5 @@
 "use client";
+import {workspaceFetch,workspaceURL} from "@/lib/workspace-client";
 import {useEffect,useState,type FormEvent,type ReactNode} from "react";
 import {createPortal} from "react-dom";
 import {CalendarDays,ChevronLeft,ChevronRight,ClipboardList,FileText,Handshake,CarFront,Plus,Printer,Download,Pencil,Trash2,X,RefreshCw} from "lucide-react";
@@ -56,10 +57,10 @@ function Calendar({records,data,edit,goClients}:{records:SalesRecord[];data:Data
 }
 export function Sales({data,mode,goClients}:{data:Data;mode:"demo"|"cloud";goClients:()=>void}){
  const [tab,setTab]=useState<Tab>("Ajánlat"),[records,setRecords]=useState<SalesRecord[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[edit,setEdit]=useState<SalesRecord|null>(null),[printing,setPrinting]=useState<SalesRecord|null>(null),[busy,setBusy]=useState(false),[filter,setFilter]=useState("Mind"),[notice,setNotice]=useState("");
- async function load(){setLoading(true);setError("");try{if(mode==="demo"){const raw=localStorage.getItem(salesStorageKey);setRecords(raw?JSON.parse(raw).map((r:unknown)=>salesSchema.parse(r)):[]);}else{const res=await fetch("/api/sales",{cache:"no-store"});const body=await res.json();if(!res.ok)throw Error(body.error);setRecords(body.map((r:unknown)=>salesSchema.parse(r)));}}catch(e){setError((e as Error).message)}finally{setLoading(false)}}
+ async function load(){setLoading(true);setError("");try{if(mode==="demo"){const raw=localStorage.getItem(salesStorageKey);setRecords(raw?JSON.parse(raw).map((r:unknown)=>salesSchema.parse(r)):[]);}else{const res=await workspaceFetch("/api/sales",{cache:"no-store"});const body=await res.json();if(!res.ok)throw Error(body.error);setRecords(body.map((r:unknown)=>salesSchema.parse(r)));}}catch(e){setError((e as Error).message)}finally{setLoading(false)}}
  useEffect(()=>{void load()},[mode]);
  async function mutate(r:SalesRecord,remove=false){setBusy(true);setError("");setNotice("");try{if(!remove){const valid=salesSchema.safeParse(r);if(!valid.success)throw Error(valid.error.issues[0]?.message);r=valid.data;}
- if(mode==="cloud"){const res=await fetch("/api/sales",{method:remove?"DELETE":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(remove?{id:r.id}:r)});const body=await res.json();if(!res.ok)throw Error(body.error);}
+ if(mode==="cloud"){const res=await workspaceFetch("/api/sales",{method:remove?"DELETE":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(remove?{id:r.id}:r)});const body=await res.json();if(!res.ok)throw Error(body.error);}
  const next=remove?records.filter(x=>x.id!==r.id):[r,...records.filter(x=>x.id!==r.id)];if(mode==="demo")localStorage.setItem(salesStorageKey,JSON.stringify(next));setRecords(next);setEdit(null);setNotice(remove?"Sikeres törlés.":"Sikeres mentés.");
  }catch(e){setError((e as Error).message)}finally{setBusy(false)}}
  function backup(){const url=URL.createObjectURL(new Blob([JSON.stringify(records,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="AutoDealerCRM-ertekesites-"+today()+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}

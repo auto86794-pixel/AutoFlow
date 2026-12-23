@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {workspaces,hashPassword,passwordMatches,issueSession,readSession,boundWorkspace,databaseIdentity} from '../lib/workspaces.ts';
+const env={DATABASE_URL:'postgresql://admin:secret@owner.neon.example/neondb?sslmode=require',ADMIN_PASSWORD:'long-owner-password-for-test',SESSION_SECRET:'test-secret-longer-than-thirty-two-characters'};
+const hash=hashPassword('pilot-secret');
+const item={code:'pilot-a',name:'Pilot A',databaseUrl:'postgresql://admin:secret@pilot.neon.example/neondb?sslmode=require',passwordHash:hash};
+const config={...env,DEALER_WORKSPACES:JSON.stringify([item])};
+const list=workspaces(config),[owner,pilot]=list,clock=Date.now();
+test('default owner remains compatible',()=>{assert.equal(workspaces(env).length,1);assert.equal(owner.code,'sajat');assert.equal(owner.databaseUrl,env.DATABASE_URL)});
+test('pilot password hash differs from password and verifies',()=>{assert.notEqual(hash,'pilot-secret');assert.equal(passwordMatches('pilot-secret',hash),true);assert.equal(passwordMatches('incorrect',hash),false)});
+test('separate workspace connection strings',()=>{assert.notEqual(pilot.databaseUrl,owner.databaseUrl);assert.equal(list.length,2)});
+test('duplicate owner database refused even if pooled or different username',()=>{assert.throws(()=>workspaces({...env,DEALER_WORKSPACES:JSON.stringify([{...item,databaseUrl:'postgresql://other:other@owner-pooler.neon.example/neondb'}])}));assert.equal(databaseIdentity('postgres://a:p@owner-pooler.neon.example/neondb'),databaseIdentity(env.DATABASE_URL))});
+test('workspace duplicate or invalid fails closed',()=>{assert.throws(()=>workspaces({...env,DEALER_WORKSPACES:JSON.stringify([item,item])}));assert.throws(()=>workspaces({...env,DEALER_WORKSPACES:'bad json'}))});
+test('signed sessions restrict selection to logged-in workspace',()=>{const token=issueSession(pilot,env.SESSION_SECRET,clock);const w=readSession(token,env.SESSION_SECRET,list,clock);assert.equal(w.code,'pilot-a');assert.equal(boundWorkspace(w,'sajat'),null);assert.equal(boundWorkspace(w,null),null);assert.equal(boundWorkspace(w,'pilot-a').databaseUrl,item.databaseUrl)});
+test('modified workspace, expired, wrong secret and removed workspace rejected',()=>{const token=issueSession(pilot,env.SESSION_SECRET,clock);assert.equal(readSession(token.replace('pilot-a','sajat'),env.SESSION_SECRET,list,clock),null);assert.equal(readSession(token,env.SESSION_SECRET,list,clock+28800001),null);assert.equal(readSession(token,'wrong',list,clock),null);assert.equal(readSession(token,env.SESSION_SECRET,[owner],clock),null)});
+test('password or database change invalidates sessions',()=>{const token=issueSession(pilot,env.SESSION_SECRET,clock);assert.equal(readSession(token,env.SESSION_SECRET,[owner,{...pilot,credential:hashPassword('new')}],clock),null);assert.equal(readSession(token,env.SESSION_SECRET,[owner,{...pilot,databaseUrl:pilot.databaseUrl+'x'}],clock),null)});
