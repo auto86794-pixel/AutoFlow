@@ -1,3 +1,9 @@
+# AutoDealerCRM 1.3.3 – új márkanév
+
+A korábbi AutoFlow alkalmazás új megjelenített márkaneve **AutoDealerCRM**. A belépőoldal, az oldalsáv, a navigáció, a lábléc, a böngészőlap címe és az új exportok neve frissült. Az autófotók, színek, funkciók és a jelszavas belépés nem változtak. A meglévő adatbázis-táblák, localStorage-kulcsok, munkamenet-süti, valamint a korábbi ajánlatazonosítók változatlanok a kompatibilitás érdekében. Nincs új SQL és nincs szükség új Git-projektre. A saját domain Vercel/DNS hozzárendelése külön lépés.
+
+---
+
 # AutoFlow 1.3.2 – Prémium belépőoldal
 
 A jelszavas belépés teljes képernyős autós háttérrel, sötétzöld üveghatású panellel és arany gombbal jelenik meg. A hitelesítés, meglévő környezeti változók és adatbázis változatlan. Kicsomagolás után git add ., commit, push; Vercel Ready után kijelentkezéssel ellenőrizd az új belépőoldalt, majd a meglévő jelszóval jelentkezz be.
