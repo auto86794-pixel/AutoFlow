@@ -1,10 +1,10 @@
 import {workspaceDb} from "@/lib/workspace-db";
 import {NextRequest,NextResponse} from "next/server";
-import {mode,authorized,cookieName,authenticate,sameOrigin,token,loginAllowed,ownerCode,configuredWorkspaces} from "@/lib/auth";
+import {mode,authorized,cookieName,authenticate,sameOrigin,token,loginAllowed,ownerCode,configuredWorkspaces,configurationWarning} from "@/lib/auth";
 export const dynamic="force-dynamic";
 const json=(v:unknown,status=200)=>NextResponse.json(v,{status,headers:{"Cache-Control":"no-store"}});
 const publicWorkspace=(w:{code:string;name:string})=>({code:w.code,name:w.name});
-export function GET(req:NextRequest){const w=authorized(req);return json({mode:mode(),authenticated:!!w,workspace:w?publicWorkspace(w):null,pilot:mode()==="cloud"&&configuredWorkspaces().length>1})}
+export function GET(req:NextRequest){const w=authorized(req);return json({mode:mode(),authenticated:!!w,workspace:w?publicWorkspace(w):null,pilot:mode()==="cloud"&&configuredWorkspaces().length>1,configurationWarning:w?.owner?configurationWarning():null,pilotUnavailable:mode()==="cloud"&&!!configurationWarning()})}
 export async function POST(req:NextRequest){
  if(mode()!=="cloud"||!sameOrigin(req))return json({error:"A bejelentkezés nem elérhető."},403);
  const raw=await req.text();if(raw.length>4000)return json({error:"Érvénytelen kérés."},400);

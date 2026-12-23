@@ -70,3 +70,4 @@
 .login-domain{text-align:center;color:#d8b977;font-size:13px;font-weight:500;letter-spacing:.03em}
 @media(max-width:850px){.login-wordmark{font-size:clamp(29px,6.1vw,43px)}}
 @media(max-width:520px){.login-wordmark{font-size:clamp(25px,8.5vw,39px)}.login-brand-sub{font-size:9px}}
+.pilot-warning{font-size:13px;color:#eed8a6;line-height:1.55;margin:5px 0}
