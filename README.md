@@ -1,3 +1,7 @@
+# AutoFlow 1.3.2 – Prémium belépőoldal
+
+A jelszavas belépés teljes képernyős autós háttérrel, sötétzöld üveghatású panellel és arany gombbal jelenik meg. A hitelesítés, meglévő környezeti változók és adatbázis változatlan. Kicsomagolás után git add ., commit, push; Vercel Ready után kijelentkezéssel ellenőrizd az új belépőoldalt, majd a meglévő jelszóval jelentkezz be.
+
 # AutoFlow 1.3.1 – Modern autófotó az áttekintésen
 
 Az 1.3-as verzió dashboard fejlécében egy átlátszó WebP autófotó jelenik meg ovális, finom háttérátmenettel. Nincs új SQL vagy környezeti változó. Az 1.3 tartalmát megőrzi.
