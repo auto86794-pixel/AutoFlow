@@ -1,3 +1,26 @@
+# AutoFlow 1.2 – Vezetői elemzések
+
+## Frissítés 1.1-ről
+A ZIP teljes tartalmát másold a meglévő AutoFlow Git-projekt gyökerébe (a .git könyvtárat ne töröld). Nem kell új SQL, új adatbázis vagy környezeti változó. A korábbi járművek, képek, költségek és ügyféladatok megmaradnak. A számítások olvasási műveletek, a meglévő adatmodellt nem módosítják.
+
+```bash
+git add .
+git commit -m "AutoFlow 1.2 - vezetoi elemzesek"
+git push
+```
+
+A Vercel Ready állapot után nyisd meg a **Vezetői elemzések** menüt. Az Áttekintésről is elérhető.
+
+- 3, 6 vagy 12 naptári hónap, a tárgyhónapot a mai napig számolva. Havi eladási darabszám, eladási árbevétel és közvetlen árrés grafikon, valamint havonkénti pontos táblázat.
+- Márkánkénti átlagos értékesítési idő: csak a kiválasztott időszak eladott autói, érvényes beérkezési és eladási dátummal; a mintaszám is látható.
+- Aktív készlet: 0–29, 30–59, 60–89 és 90+ nap, bekerülési tőke, ismeretlen vagy hibás dátum külön.
+- 60+ napos aktív járművek listája, közvetlen adatlappal.
+- CRM aktuális státusz szerinti darabszámai, nem konverziós riport.
+- A történeti mutatók a jelenlegi rekordokból számolódnak, nem megváltoztathatatlan naplóból. A járművek törlése vagy szerkesztése a kimutatást módosítja. Az árrés nem adózott nyereség.
+- A meglévő 1.1 Excel-export változatlan.
+
+## Korábbi verzió (1.1)
+
 # AutoFlow 1.1 – frissítés a működő 1.0-ról
 
 ## Telepítés meglévő AutoFlow projektbe
