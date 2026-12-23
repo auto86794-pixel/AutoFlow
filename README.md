@@ -1,3 +1,7 @@
+# AutoFlow 1.3.1 – Modern autófotó az áttekintésen
+
+Az 1.3-as verzió dashboard fejlécében egy átlátszó WebP autófotó jelenik meg ovális, finom háttérátmenettel. Nincs új SQL vagy környezeti változó. Az 1.3 tartalmát megőrzi.
+
 # AutoFlow 1.3 – Értékesítési központ
 
 ## Frissítés 1.2-ről
